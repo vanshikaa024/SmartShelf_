@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SmartShelf – Inventory & Billing System
 
 Core Java + JDBC + MySQL terminal application. The authoritative source tree is `src/` at the project root.
@@ -18,10 +19,34 @@ Core Java + JDBC + MySQL terminal application. The authoritative source tree is 
 The first run on an empty `users` table prompts you to create the initial `ADMIN` account.
 
 ## Compile and run (Windows PowerShell)
+=======
+# SmartShelf Backend (Terminal Java + MySQL)
+
+Terminal-based inventory, purchasing, sales, supplier, notification, and analytics backend for SmartShelf.
+
+## Prerequisites
+- Java JDK (tested with JDK 26)
+- MySQL Server 8.0 running on `localhost:3306` with database `smartshelf` initialized from `src/Database/Smartshelf.sql`
+- MySQL Connector/J JAR in `lib/mysql-connector-j-26.10.0.jar`
+
+## Database Configuration
+Defaults in `src/Database/DBConnection.java`:
+- URL: `jdbc:mysql://localhost:3306/smartshelf`
+- User: `root`
+- Password: `root`
+
+Override optionally with environment variables:
+- `SMARTSHELF_DB_URL`
+- `SMARTSHELF_DB_USER`
+- `SMARTSHELF_DB_PASSWORD`
+
+## Build & Run
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 ```powershell
 .\build.ps1
 .\run.ps1
 ```
+<<<<<<< HEAD
 Or manually:
 ```powershell
 $cp = "lib\mysql-connector-j-26.10.0.jar"
@@ -51,3 +76,7 @@ java -cp "out;$cp" Main
 - Product lists are grouped under category headings instead of showing category names in brackets.
 - Product displays now focus on product ID, product name, selling price, current stock, and minimum stock.
 - Barcode prompts and barcode text have been removed from normal product and sales workflows. The existing database column is retained for compatibility with existing databases.
+=======
+
+On first launch with an empty `users` table, the terminal app guides you to create the initial `ADMIN` account before logging in.
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd

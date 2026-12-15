@@ -1,9 +1,13 @@
 import Analytics.AnalyticsMenu;
 import CategoryManagement.CategoryMenu;
 import Database.DBConnection;
+<<<<<<< HEAD
 import Database.SchemaInitializer;
 import InventoryManagement.InventoryMenu;
 import InventoryManagement.InventoryService;
+=======
+import InventoryManagement.InventoryMenu;
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 import ProductManagement.ProductMenu;
 import PurchaseManagement.PurchaseMenu;
 import SalesManagement.SaleMenu;
@@ -15,6 +19,7 @@ import UserManagement.UserService;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+<<<<<<< HEAD
 import java.util.Map;
 import java.util.Optional;
 import java.util.Scanner;
@@ -30,12 +35,38 @@ public class Main {
                 return;
             }
 
+=======
+import java.util.Optional;
+import java.util.Scanner;
+
+/**
+ * Entry point for the SmartShelf terminal-based Java backend application.
+ */
+public class Main {
+
+    public static void main(String[] args) {
+        try (Connection con = DBConnection.getConnection()) {
+            System.out.println("Connected to SmartShelf database: " + con.getCatalog());
+        } catch (SQLException e) {
+            System.err.println("Could not connect to SmartShelf MySQL database: " + e.getMessage());
+            System.err.println("Verify MySQL is running and SMARTSHELF_DB_URL / USER / PASSWORD settings are valid.");
+            return;
+        }
+
+        UserService userService = new UserService();
+
+        try (Scanner sc = new Scanner(System.in)) {
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             if (!userService.hasAnyUsers()) {
                 bootstrapFirstAdmin(sc, userService);
             }
 
             while (true) {
+<<<<<<< HEAD
                 Optional<User> currentUser = promptAuthentication(sc, userService);
+=======
+                Optional<User> currentUser = promptLogin(sc, userService);
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                 if (currentUser.isEmpty()) {
                     System.out.println("Exiting SmartShelf. Goodbye!");
                     return;
@@ -51,6 +82,7 @@ public class Main {
         }
     }
 
+<<<<<<< HEAD
     private static boolean ensureDatabaseConnection(Scanner sc) {
         while (true) {
             try (Connection con = DBConnection.getConnection()) {
@@ -78,12 +110,16 @@ public class Main {
     }
 
     private static void bootstrapFirstAdmin(Scanner sc, UserService userService) {
+=======
+    private static void bootstrapFirstAdmin(Scanner sc, UserService userService) throws SQLException {
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         System.out.println("\n========== FIRST-TIME SETUP ==========");
         System.out.println("No users exist in the database. Create the initial ADMIN account.");
         while (true) {
             try {
                 String username = ConsoleUtils.readNonEmpty(sc, "New Admin Username: ");
                 String password = ConsoleUtils.readNonEmpty(sc, "New Admin Password (min 8 chars): ");
+<<<<<<< HEAD
                 String confirmPassword = ConsoleUtils.readNonEmpty(sc, "Confirm Admin Password: ");
                 userService.signUp(username, password, confirmPassword, "ADMIN");
                 System.out.println("Admin account '" + username.trim() + "' created. Please log in.");
@@ -143,6 +179,13 @@ public class Main {
                 System.out.println("Sign Up Error: " + e.getMessage());
             } catch (SQLException e) {
                 System.out.println("Sign Up failed due to database error: " + e.getMessage());
+=======
+                userService.createUser(username, password, "ADMIN");
+                System.out.println("Admin account '" + username + "' created. Please log in.");
+                return;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Setup Error: " + e.getMessage());
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             }
         }
     }
@@ -150,6 +193,7 @@ public class Main {
     private static Optional<User> promptLogin(Scanner sc, UserService userService) throws SQLException {
         System.out.println("\n========== SMARTSHELF LOGIN ==========");
         while (true) {
+<<<<<<< HEAD
             System.out.print("Username (or 'back' to return, 'exit' to quit): ");
             String username = sc.nextLine().trim();
             if (username.equalsIgnoreCase("back")) {
@@ -158,6 +202,12 @@ public class Main {
             if (username.equalsIgnoreCase("exit")) {
                 System.out.println("Exiting SmartShelf. Goodbye!");
                 System.exit(0);
+=======
+            System.out.print("Username (or 'exit' to quit): ");
+            String username = sc.nextLine().trim();
+            if (username.equalsIgnoreCase("exit")) {
+                return Optional.empty();
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             }
             System.out.print("Password: ");
             String password = sc.nextLine();
@@ -172,7 +222,10 @@ public class Main {
 
     private static boolean runMainMenu(Scanner sc, User user) {
         boolean isAdmin = "ADMIN".equalsIgnoreCase(user.getRole());
+<<<<<<< HEAD
         printLowStockBanner();
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         int choice;
         do {
             System.out.println("\n========== SMARTSHELF BACKEND MENU ==========");
@@ -182,7 +235,11 @@ public class Main {
             System.out.println("3. Supplier Management");
             System.out.println("4. Purchase Management");
             System.out.println("5. Sales Management");
+<<<<<<< HEAD
             System.out.println("6. Inventory, Batches & Notifications");
+=======
+            System.out.println("6. Inventory & Notifications");
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             System.out.println("7. Analytics & Dashboard");
             if (isAdmin) {
                 System.out.println("8. User Management (Admin)");
@@ -193,7 +250,11 @@ public class Main {
             choice = ConsoleUtils.readInt(sc, "Enter your choice: ");
             switch (choice) {
                 case 1 -> CategoryMenu.run(sc);
+<<<<<<< HEAD
                 case 2 -> ProductMenu.run(sc, user.getRole());
+=======
+                case 2 -> ProductMenu.run(sc);
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                 case 3 -> SupplierMenu.run(sc);
                 case 4 -> PurchaseMenu.run(sc);
                 case 5 -> SaleMenu.run(sc);
@@ -217,6 +278,7 @@ public class Main {
             }
         } while (true);
     }
+<<<<<<< HEAD
 
     private static void printLowStockBanner() {
         try (Connection con = DBConnection.getConnection()) {
@@ -232,4 +294,6 @@ public class Main {
             // Non-fatal: keep main menu accessible even if alert banner query fails
         }
     }
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 }

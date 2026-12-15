@@ -1,6 +1,9 @@
 package InventoryManagement;
 
+<<<<<<< HEAD
 import BatchManagement.BatchMenu;
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 import Database.DBConnection;
 import NotificationManagement.Notification;
 import NotificationManagement.NotificationDAO;
@@ -13,7 +16,11 @@ import java.util.Map;
 import java.util.Scanner;
 
 /**
+<<<<<<< HEAD
  * Terminal menu for inventory alerts, batch inspection, stock movement audit logs, and notifications.
+=======
+ * Terminal menu for inventory alerts, stock movement audit logs, and notifications.
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
  */
 public class InventoryMenu {
 
@@ -24,14 +31,22 @@ public class InventoryMenu {
     public static void run(Scanner sc) {
         int choice;
         do {
+<<<<<<< HEAD
             System.out.println("\n========== INVENTORY, BATCHES & NOTIFICATIONS ==========");
             System.out.println("1. View Low Stock Alerts");
             System.out.println("2. View Expired Batches");
             System.out.println("3. View Near-Expiry Batches");
+=======
+            System.out.println("\n========== INVENTORY & NOTIFICATIONS ==========");
+            System.out.println("1. View Low Stock Products");
+            System.out.println("2. View Expired Products");
+            System.out.println("3. View Near-Expiry Products");
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             System.out.println("4. View Damaged Products");
             System.out.println("5. View Stock History by Product ID");
             System.out.println("6. Generate & View Unread Notifications");
             System.out.println("7. Mark Notification as Read");
+<<<<<<< HEAD
             System.out.println("8. Update Product Minimum Stock Threshold");
             System.out.println("9. Batch Management (View / Expiry / Damage Write-off)");
             System.out.println("10. Back");
@@ -53,13 +68,29 @@ public class InventoryMenu {
                     case 3 -> {
                         int days = ConsoleUtils.readNonNegativeInt(sc, "Enter warning window (days): ");
                         printProductAlerts("NEAR-EXPIRY BATCHES (" + days + " days)",
+=======
+            System.out.println("8. Back");
+            choice = ConsoleUtils.readInt(sc, "Enter your choice: ");
+
+            try (Connection con = DBConnection.getConnection()) {
+                switch (choice) {
+                    case 1 -> printProductAlerts("LOW STOCK PRODUCTS", inventoryService.getLowStockProducts(con));
+                    case 2 -> printProductAlerts("EXPIRED PRODUCTS", inventoryService.getExpiredProducts(con));
+                    case 3 -> {
+                        int days = ConsoleUtils.readNonNegativeInt(sc, "Enter warning window (days): ");
+                        printProductAlerts("NEAR-EXPIRY PRODUCTS (" + days + " days)",
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                                 inventoryService.getNearExpiryProducts(con, days));
                     }
                     case 4 -> printProductAlerts("DAMAGED PRODUCTS", inventoryService.getDamagedProducts(con));
                     case 5 -> viewStockHistory(sc, con);
                     case 6 -> generateAndShowNotifications(sc, con);
                     case 7 -> markNotificationRead(sc, con);
+<<<<<<< HEAD
                     case 8 -> updateMinStockThreshold(sc, con);
+=======
+                    case 8 -> System.out.println("Returning to main menu...");
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                     default -> System.out.println("Invalid choice.");
                 }
             } catch (IllegalArgumentException e) {
@@ -67,6 +98,7 @@ public class InventoryMenu {
             } catch (SQLException e) {
                 System.out.println("Inventory operation failed: " + e.getMessage());
             }
+<<<<<<< HEAD
         } while (choice != 10);
     }
 
@@ -122,6 +154,9 @@ public class InventoryMenu {
         } else {
             System.out.println("Product not found.");
         }
+=======
+        } while (choice != 8);
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     }
 
     private static void printProductAlerts(String title, List<Map<String, Object>> products) {
@@ -131,6 +166,7 @@ public class InventoryMenu {
             return;
         }
         for (Map<String, Object> p : products) {
+<<<<<<< HEAD
             Object batchId = p.get("batch_id");
             if (batchId != null) {
                 System.out.printf("Product #%s (%s) | Batch #%s (%s) | Qty: %s | Expiry: %s | Condition: %s%n",
@@ -142,6 +178,11 @@ public class InventoryMenu {
                         p.get("product_id"), p.get("product_name"), p.get("stock"),
                         p.get("min_stock"), p.get("expiry_date"), p.get("product_condition"));
             }
+=======
+            System.out.printf("ID: %s | %s | Stock: %s (Min: %s) | Expiry: %s | Condition: %s%n",
+                    p.get("product_id"), p.get("product_name"), p.get("stock"),
+                    p.get("min_stock"), p.get("expiry_date"), p.get("product_condition"));
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         }
     }
 
@@ -154,6 +195,7 @@ public class InventoryMenu {
             return;
         }
         for (StockMovement m : movements) {
+<<<<<<< HEAD
             System.out.printf("%s | Type: %-10s | Batch: %s | Qty: %d | %d -> %d | Purchase: %s | Sale: %s | %s%n",
                     m.getCreatedAt(),
                     m.getTransactionType(),
@@ -164,6 +206,12 @@ public class InventoryMenu {
                     m.getPurchaseId(),
                     m.getSaleId(),
                     m.getRemarks());
+=======
+            System.out.printf("%s | Type: %-10s | Qty: %d | %d -> %d | Purchase: %s | Sale: %s | %s%n",
+                    m.getCreatedAt(), m.getTransactionType(), m.getQuantity(),
+                    m.getPreviousStock(), m.getUpdatedStock(),
+                    m.getPurchaseId(), m.getSaleId(), m.getRemarks());
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         }
     }
 

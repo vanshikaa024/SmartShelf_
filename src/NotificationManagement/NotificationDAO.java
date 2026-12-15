@@ -53,6 +53,7 @@ public class NotificationDAO {
         return notifications;
     }
 
+<<<<<<< HEAD
     public void upsertUnread(Connection con, Integer productId,
                              String notificationType, String message) throws SQLException {
         String updateSql = "UPDATE notifications SET message = ? "
@@ -108,6 +109,8 @@ public class NotificationDAO {
         }
     }
 
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     public boolean markAsRead(Connection con, int notificationId) throws SQLException {
         String sql = "UPDATE notifications SET is_read = TRUE WHERE notification_id = ?";
         try (PreparedStatement ps = con.prepareStatement(sql)) {

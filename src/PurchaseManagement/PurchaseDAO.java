@@ -1,10 +1,15 @@
 package PurchaseManagement;
 
 import Database.DBConnection;
+<<<<<<< HEAD
 import InventoryManagement.InventoryService;
 import InventoryManagement.StockMovement;
 import InventoryManagement.StockMovementDAO;
 import NotificationManagement.NotificationDAO;
+=======
+import InventoryManagement.StockMovement;
+import InventoryManagement.StockMovementDAO;
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -13,12 +18,16 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+<<<<<<< HEAD
 import java.time.LocalDate;
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+<<<<<<< HEAD
 public class PurchaseDAO {
 
     public boolean addPurchase(Purchase purchase) throws SQLException {
@@ -26,10 +35,19 @@ public class PurchaseDAO {
                 "SELECT is_active FROM suppliers WHERE supplier_id = ?";
         String duplicateInvoiceSQL =
                 "SELECT 1 FROM purchases WHERE supplier_id = ? AND LOWER(invoice_number) = LOWER(?) LIMIT 1";
+=======
+/**
+ * Data access object for purchases, purchase items, stock updates, and audit logs.
+ */
+public class PurchaseDAO {
+
+    public boolean addPurchase(Purchase purchase) throws SQLException {
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         String purchaseSQL =
                 "INSERT INTO purchases (supplier_id, invoice_number, purchase_date, total_amount) VALUES (?, ?, ?, ?)";
         String itemSQL =
                 "INSERT INTO purchase_items (purchase_id, product_id, quantity, unit_cost, batch_number, expiry_date) VALUES (?, ?, ?, ?, ?, ?)";
+<<<<<<< HEAD
         String findMatchingBatchSQL =
                 "SELECT batch_id, batch_number FROM batches " +
                 "WHERE product_id = ? AND purchase_price = ? AND expiry_date <=> ? " +
@@ -47,10 +65,19 @@ public class PurchaseDAO {
 
         StockMovementDAO movementDAO = new StockMovementDAO();
         NotificationDAO notificationDAO = new NotificationDAO();
+=======
+        String lockProductSQL =
+                "SELECT stock FROM products WHERE product_id = ? FOR UPDATE";
+        String stockSQL =
+                "UPDATE products SET stock = ? WHERE product_id = ?";
+
+        StockMovementDAO movementDAO = new StockMovementDAO();
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 
         try (Connection con = DBConnection.getConnection()) {
             con.setAutoCommit(false);
             try {
+<<<<<<< HEAD
                 try (PreparedStatement sps = con.prepareStatement(checkSupplierSQL)) {
                     sps.setInt(1, purchase.getSupplierId());
                     try (ResultSet srs = sps.executeQuery()) {
@@ -72,6 +99,8 @@ public class PurchaseDAO {
                     }
                 }
 
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                 BigDecimal total = BigDecimal.ZERO;
                 for (PurchaseItem item : purchase.getItems()) {
                     total = total.add(item.getSubtotal());
@@ -81,7 +110,11 @@ public class PurchaseDAO {
                 int purchaseId;
                 try (PreparedStatement ps = con.prepareStatement(purchaseSQL, Statement.RETURN_GENERATED_KEYS)) {
                     ps.setInt(1, purchase.getSupplierId());
+<<<<<<< HEAD
                     ps.setString(2, purchase.getInvoiceNumber().trim());
+=======
+                    ps.setString(2, purchase.getInvoiceNumber());
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                     ps.setDate(3, java.sql.Date.valueOf(purchase.getPurchaseDate()));
                     ps.setBigDecimal(4, total);
                     ps.executeUpdate();
@@ -95,6 +128,7 @@ public class PurchaseDAO {
                     }
                 }
 
+<<<<<<< HEAD
                 try (PreparedStatement itemPS = con.prepareStatement(itemSQL, Statement.RETURN_GENERATED_KEYS);
                      PreparedStatement findBatchPS = con.prepareStatement(findMatchingBatchSQL);
                      PreparedStatement increaseBatchPS = con.prepareStatement(increaseMatchingBatchSQL);
@@ -113,19 +147,39 @@ public class PurchaseDAO {
                                 throw new IllegalArgumentException("Product #" + item.getProductId() + " not found or is inactive.");
                             }
                             productName = prs.getString("product_name");
+=======
+                try (PreparedStatement itemPS = con.prepareStatement(itemSQL);
+                     PreparedStatement lockPS = con.prepareStatement(lockProductSQL);
+                     PreparedStatement stockPS = con.prepareStatement(stockSQL)) {
+
+                    for (PurchaseItem item : purchase.getItems()) {
+                        lockPS.setInt(1, item.getProductId());
+                        int previousStock;
+                        try (ResultSet prs = lockPS.executeQuery()) {
+                            if (!prs.next()) {
+                                throw new SQLException("Product not found: " + item.getProductId());
+                            }
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                             previousStock = prs.getInt("stock");
                         }
 
                         int updatedStock = previousStock + item.getQuantity();
+<<<<<<< HEAD
                         String resolvedBatchNo = (item.getBatchNumber() == null || item.getBatchNumber().isBlank())
                                 ? "PUR-" + purchaseId + "-" + item.getProductId() + "-" + purchaseLineNumber
                                 : item.getBatchNumber().trim();
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 
                         itemPS.setInt(1, purchaseId);
                         itemPS.setInt(2, item.getProductId());
                         itemPS.setInt(3, item.getQuantity());
                         itemPS.setBigDecimal(4, item.getUnitCost());
+<<<<<<< HEAD
                         itemPS.setString(5, resolvedBatchNo);
+=======
+                        itemPS.setString(5, item.getBatchNumber());
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                         if (item.getExpiryDate() == null) {
                             itemPS.setNull(6, Types.DATE);
                         } else {
@@ -133,6 +187,7 @@ public class PurchaseDAO {
                         }
                         itemPS.executeUpdate();
 
+<<<<<<< HEAD
                         int purchaseItemId;
                         try (ResultSet irs = itemPS.getGeneratedKeys()) {
                             if (!irs.next()) {
@@ -192,17 +247,25 @@ public class PurchaseDAO {
                         stockPS.setInt(1, updatedStock);
                         stockPS.setBigDecimal(2, item.getUnitCost());
                         stockPS.setInt(3, item.getProductId());
+=======
+                        stockPS.setInt(1, updatedStock);
+                        stockPS.setInt(2, item.getProductId());
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                         stockPS.executeUpdate();
 
                         movementDAO.save(con, new StockMovement(
                                 item.getProductId(),
+<<<<<<< HEAD
                                 batchId,
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                                 "PURCHASE",
                                 item.getQuantity(),
                                 previousStock,
                                 updatedStock,
                                 purchaseId,
                                 null,
+<<<<<<< HEAD
                                 "Purchase Invoice: " + purchase.getInvoiceNumber().trim() + " (Batch " + actualBatchNo + ")"
                         ));
 
@@ -215,6 +278,10 @@ public class PurchaseDAO {
                                     productName + " batch " + actualBatchNo + " is already expired (" + item.getExpiryDate() + ")."
                             );
                         }
+=======
+                                "Purchase Invoice: " + purchase.getInvoiceNumber()
+                        ));
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                     }
                 }
 
@@ -255,10 +322,15 @@ public class PurchaseDAO {
     public List<Map<String, Object>> getPurchaseItems(int purchaseId) throws SQLException {
         List<Map<String, Object>> items = new ArrayList<>();
         String sql = "SELECT pi.product_id, COALESCE(p.product_name, 'Unknown') AS product_name, "
+<<<<<<< HEAD
                 + "pi.quantity, pi.unit_cost, pi.batch_number, pi.expiry_date, b.batch_id, b.remaining_quantity, b.batch_status "
                 + "FROM purchase_items pi "
                 + "LEFT JOIN products p ON pi.product_id = p.product_id "
                 + "LEFT JOIN batches b ON b.purchase_item_id = pi.purchase_item_id "
+=======
+                + "pi.quantity, pi.unit_cost, pi.batch_number, pi.expiry_date "
+                + "FROM purchase_items pi LEFT JOIN products p ON pi.product_id = p.product_id "
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                 + "WHERE pi.purchase_id = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -272,9 +344,12 @@ public class PurchaseDAO {
                     row.put("unitCost", rs.getBigDecimal("unit_cost"));
                     row.put("batchNumber", rs.getString("batch_number"));
                     row.put("expiryDate", rs.getDate("expiry_date"));
+<<<<<<< HEAD
                     row.put("batchId", rs.getObject("batch_id"));
                     row.put("remainingQuantity", rs.getObject("remaining_quantity"));
                     row.put("batchStatus", rs.getString("batch_status"));
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                     items.add(row);
                 }
             }

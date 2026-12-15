@@ -7,7 +7,10 @@ import java.sql.Timestamp;
  */
 public class StockMovement {
     private final int productId;
+<<<<<<< HEAD
     private final Integer batchId;
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     private final String transactionType;
     private final int quantity;
     private final int previousStock;
@@ -20,6 +23,7 @@ public class StockMovement {
     public StockMovement(int productId, String transactionType,
                          int quantity, int previousStock, int updatedStock,
                          Integer purchaseId, Integer saleId, String remarks) {
+<<<<<<< HEAD
         this(productId, null, transactionType, quantity, previousStock, updatedStock, purchaseId, saleId, remarks);
     }
 
@@ -28,6 +32,9 @@ public class StockMovement {
                          Integer purchaseId, Integer saleId, String remarks) {
         this.productId = productId;
         this.batchId = batchId;
+=======
+        this.productId = productId;
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         this.transactionType = transactionType;
         this.quantity = quantity;
         this.previousStock = previousStock;
@@ -41,10 +48,13 @@ public class StockMovement {
         return productId;
     }
 
+<<<<<<< HEAD
     public Integer getBatchId() {
         return batchId;
     }
 
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     public String getTransactionType() {
         return transactionType;
     }

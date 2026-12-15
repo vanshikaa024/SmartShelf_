@@ -17,9 +17,12 @@ CREATE TABLE IF NOT EXISTS products (
     min_stock INT NOT NULL DEFAULT 5,
     expiry_date DATE,
     product_condition VARCHAR(30) DEFAULT 'Good',
+<<<<<<< HEAD
     barcode VARCHAR(100) NULL UNIQUE,
     is_perishable BOOLEAN NOT NULL DEFAULT FALSE,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (category_id)
@@ -34,10 +37,17 @@ CREATE TABLE IF NOT EXISTS products (
 CREATE TABLE IF NOT EXISTS suppliers (
     supplier_id INT PRIMARY KEY AUTO_INCREMENT,
     supplier_name VARCHAR(100) NOT NULL,
+<<<<<<< HEAD
     phone VARCHAR(15),
     email VARCHAR(100),
     address VARCHAR(255),
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
+=======
+    contact_person VARCHAR(100),
+    phone VARCHAR(15),
+    email VARCHAR(100),
+    address VARCHAR(255),
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -45,8 +55,13 @@ CREATE TABLE IF NOT EXISTS users (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(50) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
+<<<<<<< HEAD
     role VARCHAR(20) NOT NULL DEFAULT 'STAFF',
     status BOOLEAN NOT NULL DEFAULT TRUE,
+=======
+    role VARCHAR(20) DEFAULT 'STAFF',
+    status BOOLEAN DEFAULT TRUE,
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -82,6 +97,7 @@ CREATE TABLE IF NOT EXISTS purchase_items (
     CHECK (unit_cost >= 0)
 );
 
+<<<<<<< HEAD
 CREATE TABLE IF NOT EXISTS batches (
     batch_id INT PRIMARY KEY AUTO_INCREMENT,
     product_id INT NOT NULL,
@@ -106,6 +122,8 @@ CREATE TABLE IF NOT EXISTS batches (
     CHECK (remaining_quantity >= 0 AND remaining_quantity <= original_quantity)
 );
 
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 CREATE TABLE IF NOT EXISTS sales (
     sale_id INT PRIMARY KEY AUTO_INCREMENT,
     sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -118,7 +136,10 @@ CREATE TABLE IF NOT EXISTS sale_items (
     sale_item_id INT PRIMARY KEY AUTO_INCREMENT,
     sale_id INT NOT NULL,
     product_id INT NOT NULL,
+<<<<<<< HEAD
     batch_id INT NULL,
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     quantity INT NOT NULL,
     selling_price DECIMAL(10,2) NOT NULL,
     cost_price DECIMAL(10,2) NOT NULL,
@@ -128,8 +149,11 @@ CREATE TABLE IF NOT EXISTS sale_items (
         REFERENCES sales(sale_id),
     FOREIGN KEY (product_id)
         REFERENCES products(product_id),
+<<<<<<< HEAD
     FOREIGN KEY (batch_id)
         REFERENCES batches(batch_id),
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 
     CHECK (quantity > 0),
     CHECK (selling_price >= 0),
@@ -140,7 +164,10 @@ CREATE TABLE IF NOT EXISTS sale_items (
 CREATE TABLE IF NOT EXISTS stock_history (
     history_id INT PRIMARY KEY AUTO_INCREMENT,
     product_id INT NOT NULL,
+<<<<<<< HEAD
     batch_id INT NULL,
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     transaction_type ENUM(
         'PURCHASE',
         'SALE',
@@ -183,6 +210,7 @@ CREATE TABLE IF NOT EXISTS notifications (
         REFERENCES products(product_id)
 );
 
+<<<<<<< HEAD
 -- Shops registered on the SmartShelf platform
 CREATE TABLE IF NOT EXISTS shops (
     shop_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -228,6 +256,8 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     FOREIGN KEY (shop_id) REFERENCES shops(shop_id)
 );
 
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 CREATE INDEX idx_product_name ON products(product_name);
 CREATE INDEX idx_product_category ON products(category_id);
 CREATE INDEX idx_product_stock ON products(stock);
@@ -235,6 +265,7 @@ CREATE INDEX idx_purchase_date ON purchases(purchase_date);
 CREATE INDEX idx_sale_date ON sales(sale_date);
 CREATE INDEX idx_stock_product ON stock_history(product_id);
 CREATE INDEX idx_notification_read ON notifications(is_read);
+<<<<<<< HEAD
 CREATE INDEX idx_batch_product_expiry ON batches(product_id, expiry_date, remaining_quantity);
 CREATE INDEX idx_batch_number ON batches(batch_number);
 
@@ -321,3 +352,5 @@ WHERE p.stock > 0
   AND NOT EXISTS (
       SELECT 1 FROM batches b WHERE b.product_id = p.product_id
   );
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd

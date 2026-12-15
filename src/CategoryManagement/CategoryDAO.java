@@ -55,6 +55,7 @@ public class CategoryDAO {
         }
     }
 
+<<<<<<< HEAD
     public Optional<Category> findByNameIgnoreCase(String name) throws SQLException {
         String sql = "SELECT category_id, category_name FROM categories WHERE LOWER(category_name) = LOWER(?) LIMIT 1";
         try (Connection c = DBConnection.getConnection();
@@ -74,6 +75,8 @@ public class CategoryDAO {
         return add(name.trim());
     }
 
+=======
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     public boolean update(int id, String name) throws SQLException {
         String sql = "UPDATE categories SET category_name = ? WHERE category_id = ?";
         try (Connection c = DBConnection.getConnection();

@@ -54,11 +54,16 @@ public class CategoryMenu {
             System.out.println("No categories found.");
             return;
         }
+<<<<<<< HEAD
         System.out.printf("%-6s %-12s %s%n", "S.No", "Category ID", "Category Name");
         System.out.println("------------------------------------------");
         int serial = 1;
         for (Category c : categories) {
             System.out.printf("%-6d %-12d %s%n", serial++, c.getCategoryId(), c.getCategoryName());
+=======
+        for (Category c : categories) {
+            System.out.printf("ID: %d | Name: %s%n", c.getCategoryId(), c.getCategoryName());
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         }
     }
 

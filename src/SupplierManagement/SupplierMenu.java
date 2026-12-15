@@ -35,7 +35,11 @@ public class SupplierMenu {
             System.out.println("2. View All Suppliers");
             System.out.println("3. Search Supplier");
             System.out.println("4. Update Supplier");
+<<<<<<< HEAD
             System.out.println("5. Deactivate Supplier");
+=======
+            System.out.println("5. Delete Supplier");
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             System.out.println("6. Back");
             choice = ConsoleUtils.readInt(sc, "Enter your choice: ");
 
@@ -158,6 +162,7 @@ public class SupplierMenu {
             System.out.println("Supplier not found.");
             return;
         }
+<<<<<<< HEAD
         System.out.println("\nSupplier to deactivate:");
         displaySupplier(existing);
         if (ConsoleUtils.confirm(sc, "\nConfirm deactivation (Y/N): ")) {
@@ -168,6 +173,18 @@ public class SupplierMenu {
             }
         } else {
             System.out.println("Deactivation cancelled.");
+=======
+        System.out.println("\nSupplier to delete:");
+        displaySupplier(existing);
+        if (ConsoleUtils.confirm(sc, "\nConfirm deletion (Y/N): ")) {
+            if (service.deleteSupplier(id)) {
+                System.out.println("Supplier deleted successfully!");
+            } else {
+                System.out.println("Supplier deletion failed.");
+            }
+        } else {
+            System.out.println("Deletion cancelled.");
+>>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         }
     }
 
