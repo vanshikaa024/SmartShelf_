@@ -1,7 +1,6 @@
 package Analytics;
 
 import java.math.BigDecimal;
-<<<<<<< HEAD
 import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.Date;
@@ -9,12 +8,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
-=======
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -35,11 +28,7 @@ public class AnalyticsService {
     }
 
     public BigDecimal getGrossProfit(Connection con) throws SQLException {
-<<<<<<< HEAD
         String sql = "SELECT COALESCE(SUM(subtotal - (quantity * cost_price)), 0) AS profit FROM sale_items";
-=======
-        String sql = "SELECT COALESCE(SUM(quantity * (selling_price - cost_price)), 0) AS profit FROM sale_items";
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             rs.next();
@@ -47,7 +36,6 @@ public class AnalyticsService {
         }
     }
 
-<<<<<<< HEAD
     public Map<String, Object> getFinancialSummary(Connection con, LocalDate fromDate, LocalDate toDate) throws SQLException {
         validateDateRange(fromDate, toDate);
         boolean hasRange = fromDate != null && toDate != null;
@@ -209,18 +197,12 @@ public class AnalyticsService {
                 + "COALESCE(SUM(si.subtotal), 0.00) AS daily_revenue, "
                 + "COALESCE(SUM(si.quantity * si.cost_price), 0.00) AS daily_cost, "
                 + "COALESCE(SUM(si.subtotal - (si.quantity * si.cost_price)), 0.00) AS daily_profit "
-=======
-    public List<Map<String, Object>> getSalesTrend(Connection con) throws SQLException {
-        List<Map<String, Object>> trends = new ArrayList<>();
-        String sql = "SELECT DATE(s.sale_date) AS sale_day, SUM(si.subtotal) AS daily_revenue "
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                 + "FROM sales s JOIN sale_items si ON s.sale_id = si.sale_id "
                 + "GROUP BY DATE(s.sale_date) ORDER BY sale_day";
 
         try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-<<<<<<< HEAD
                 BigDecimal revenue = rs.getBigDecimal("daily_revenue");
                 BigDecimal profit = rs.getBigDecimal("daily_profit");
                 Map<String, Object> record = new HashMap<>();
@@ -231,18 +213,12 @@ public class AnalyticsService {
                 record.put("cost", rs.getBigDecimal("daily_cost"));
                 record.put("profit", profit);
                 record.put("marginPercent", calculateMarginPercent(profit, revenue));
-=======
-                Map<String, Object> record = new HashMap<>();
-                record.put("saleDate", rs.getDate("sale_day"));
-                record.put("revenue", rs.getBigDecimal("daily_revenue"));
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                 trends.add(record);
             }
         }
         return trends;
     }
 
-<<<<<<< HEAD
     private void validateDateRange(LocalDate fromDate, LocalDate toDate) {
         if ((fromDate == null) != (toDate == null)) {
             throw new IllegalArgumentException("Both start date and end date are required for a date filter.");
@@ -260,8 +236,6 @@ public class AnalyticsService {
                 .divide(revenue, 2, RoundingMode.HALF_UP);
     }
 
-=======
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     public List<Map<String, Object>> getFastSellingProducts(Connection con, int limit) throws SQLException {
         return getSellingProducts(con, limit, "DESC");
     }

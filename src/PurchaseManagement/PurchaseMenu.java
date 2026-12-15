@@ -1,12 +1,9 @@
 package PurchaseManagement;
 
 import Database.DBConnection;
-<<<<<<< HEAD
 import Database.SchemaInitializer;
 import SupplierManagement.Supplier;
 import SupplierManagement.SupplierService;
-=======
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 import UI.ConsoleUtils;
 
 import java.math.BigDecimal;
@@ -18,27 +15,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-<<<<<<< HEAD
-=======
-/**
- * Terminal menu for recording and viewing stock purchases.
- */
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 public class PurchaseMenu {
 
     private static final PurchaseService service = new PurchaseService();
     private static final PurchaseDAO dao = new PurchaseDAO();
-<<<<<<< HEAD
     private static final SupplierService supplierService = new SupplierService();
 
     public static void main(String[] args) {
         try (Connection con = DBConnection.getConnection()) {
             SchemaInitializer.ensureSchema(con);
-=======
-
-    public static void main(String[] args) {
-        try (Connection con = DBConnection.getConnection()) {
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             System.out.println("\nDatabase Connected: " + con.getCatalog());
         } catch (SQLException e) {
             System.out.println("Database Connection Failed: " + e.getMessage());
@@ -77,7 +62,6 @@ public class PurchaseMenu {
 
     private static void createPurchase(Scanner sc) throws SQLException {
         System.out.println("\n========== CREATE PURCHASE ==========");
-<<<<<<< HEAD
         List<Supplier> suppliers = supplierService.getAllSuppliers();
         if (suppliers.isEmpty()) {
             System.out.println("No active suppliers available. Please add a supplier first.");
@@ -95,19 +79,12 @@ public class PurchaseMenu {
         if (purchaseDate == null) {
             purchaseDate = LocalDate.now();
         }
-=======
-        int supplierId = ConsoleUtils.readPositiveInt(sc, "Enter Supplier ID: ");
-        String invoiceNumber = ConsoleUtils.readNonEmpty(sc, "Enter Invoice Number: ");
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 
         List<PurchaseItem> items = new ArrayList<>();
         do {
             System.out.println("\n---------- PRODUCT DETAILS ----------");
-<<<<<<< HEAD
             System.out.println("Batch rule: same product + same unit cost + same expiry = add quantity to the existing batch.");
             System.out.println("              Same product with a different unit cost OR expiry = create a separate batch.");
-=======
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             int productId = ConsoleUtils.readPositiveInt(sc, "Enter Product ID: ");
             int quantity = ConsoleUtils.readPositiveInt(sc, "Enter Quantity: ");
             BigDecimal unitCost = ConsoleUtils.readPositiveAmount(sc, "Enter Purchase Price Per Unit: ");
@@ -124,11 +101,7 @@ public class PurchaseMenu {
             ));
         } while (ConsoleUtils.confirm(sc, "Add another product? (Y/N): "));
 
-<<<<<<< HEAD
         Purchase purchase = new Purchase(supplierId, invoiceNumber, purchaseDate, items);
-=======
-        Purchase purchase = new Purchase(supplierId, invoiceNumber, LocalDate.now(), items);
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 
         System.out.println("\n========== PURCHASE SUMMARY ==========");
         System.out.println("Supplier ID:    " + supplierId);
@@ -152,11 +125,7 @@ public class PurchaseMenu {
                 System.out.println("\nPurchase added successfully!");
                 System.out.println("Purchase ID:  " + purchase.getPurchaseId());
                 System.out.println("Total Amount: " + purchase.getTotalAmount());
-<<<<<<< HEAD
                 System.out.println("Batches created, product stock & stock_history updated.");
-=======
-                System.out.println("Product stock & stock_history updated.");
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             }
         } else {
             System.out.println("Purchase cancelled.");
@@ -186,16 +155,10 @@ public class PurchaseMenu {
         }
         System.out.println("\n---------- ITEMS FOR PURCHASE #" + purchaseId + " ----------");
         for (Map<String, Object> item : items) {
-<<<<<<< HEAD
             System.out.printf("Product #%d (%s) | Qty: %d | Unit Cost: %s | Batch #%s (%s) | Remaining: %s | Status: %s | Expiry: %s%n",
                     item.get("productId"), item.get("productName"), item.get("quantity"),
                     item.get("unitCost"), item.get("batchId"), item.get("batchNumber"),
                     item.get("remainingQuantity"), item.get("batchStatus"), item.get("expiryDate"));
-=======
-            System.out.printf("Product #%d (%s) | Qty: %d | Unit Cost: %s | Batch: %s | Expiry: %s%n",
-                    item.get("productId"), item.get("productName"), item.get("quantity"),
-                    item.get("unitCost"), item.get("batchNumber"), item.get("expiryDate"));
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         }
     }
 }

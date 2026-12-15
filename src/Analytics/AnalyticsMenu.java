@@ -5,10 +5,7 @@ import UI.ConsoleUtils;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-<<<<<<< HEAD
 import java.time.LocalDate;
-=======
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -26,13 +23,8 @@ public class AnalyticsMenu {
         do {
             System.out.println("\n========== ANALYTICS & DASHBOARD ==========");
             System.out.println("1. Inventory Dashboard Summary");
-<<<<<<< HEAD
             System.out.println("2. Revenue & Profit Report");
             System.out.println("3. Daily Sales & Profit Trend");
-=======
-            System.out.println("2. Total Revenue & Gross Profit");
-            System.out.println("3. Daily Sales Trend");
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             System.out.println("4. Fast-Selling Products");
             System.out.println("5. Slow-Selling Products");
             System.out.println("6. Back");
@@ -41,11 +33,7 @@ public class AnalyticsMenu {
             try (Connection con = DBConnection.getConnection()) {
                 switch (choice) {
                     case 1 -> showDashboard(con);
-<<<<<<< HEAD
                     case 2 -> showRevenueAndProfitMenu(sc, con);
-=======
-                    case 2 -> showRevenueAndProfit(con);
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                     case 3 -> showSalesTrend(con);
                     case 4 -> showTopProducts(sc, con, true);
                     case 5 -> showTopProducts(sc, con, false);
@@ -62,7 +50,6 @@ public class AnalyticsMenu {
 
     private static void showDashboard(Connection con) throws SQLException {
         Map<String, Object> stats = dashboardService.getDashboardStats(con);
-<<<<<<< HEAD
         Map<String, Object> financial = analyticsService.getFinancialSummary(con, null, null);
         System.out.println("\n========== INVENTORY DASHBOARD ==========");
         System.out.println("Total Active Products:" + " " + stats.get("totalProducts"));
@@ -180,38 +167,16 @@ public class AnalyticsMenu {
                     row.get("profit"),
                     row.get("marginPercent"));
         }
-=======
-        System.out.println("\n========== INVENTORY DASHBOARD ==========");
-        System.out.println("Total Products:       " + stats.get("totalProducts"));
-        System.out.println("Available Stock:      " + stats.get("availableStock"));
-        System.out.println("Inventory Value:      " + stats.get("inventoryValue"));
-        System.out.println("Invested Amount:      " + stats.get("investedAmount"));
-        System.out.println("Low Stock Products:   " + stats.get("lowStockProducts"));
-        System.out.println("Expired Products:     " + stats.get("expiredProducts"));
-        System.out.println("Near-Expiry Products: " + stats.get("nearExpiryProducts"));
-        System.out.println("Damaged Products:     " + stats.get("damagedProducts"));
-    }
-
-    private static void showRevenueAndProfit(Connection con) throws SQLException {
-        System.out.println("\n========== FINANCIAL SUMMARY ==========");
-        System.out.println("Total Revenue: " + analyticsService.getTotalRevenue(con));
-        System.out.println("Gross Profit:  " + analyticsService.getGrossProfit(con));
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     }
 
     private static void showSalesTrend(Connection con) throws SQLException {
         List<Map<String, Object>> trends = analyticsService.getSalesTrend(con);
-<<<<<<< HEAD
         System.out.println("\n========== DAILY SALES & PROFIT TREND ==========");
-=======
-        System.out.println("\n========== DAILY SALES TREND ==========");
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         if (trends.isEmpty()) {
             System.out.println("No sales recorded yet.");
             return;
         }
         for (Map<String, Object> row : trends) {
-<<<<<<< HEAD
             System.out.printf("Date: %s | Sales: %s | Units: %s | Revenue: %s | Cost: %s | Profit: %s (%s%%)%n",
                     row.get("saleDate"),
                     row.get("salesCount"),
@@ -220,9 +185,6 @@ public class AnalyticsMenu {
                     row.get("cost"),
                     row.get("profit"),
                     row.get("marginPercent"));
-=======
-            System.out.printf("Date: %s | Revenue: %s%n", row.get("saleDate"), row.get("revenue"));
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
         }
     }
 

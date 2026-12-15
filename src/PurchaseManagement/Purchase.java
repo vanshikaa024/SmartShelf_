@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 package PurchaseManagement;
 
 import java.math.BigDecimal;

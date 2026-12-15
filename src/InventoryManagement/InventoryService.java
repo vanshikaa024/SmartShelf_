@@ -1,14 +1,9 @@
 package InventoryManagement;
 
-<<<<<<< HEAD
 import BatchManagement.BatchDAO;
 import NotificationManagement.NotificationDAO;
 
 import java.math.BigDecimal;
-=======
-import NotificationManagement.NotificationDAO;
-
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 
 /**
-<<<<<<< HEAD
  * Provides batch-aware inventory alert queries and generates stock/expiry/damage notifications.
  */
 public class InventoryService {
@@ -168,25 +162,12 @@ public class InventoryService {
                 + "AND (b.batch_status = 'EXPIRED' OR (b.expiry_date IS NOT NULL AND b.expiry_date < CURDATE())) "
                 + "ORDER BY b.expiry_date ASC, b.batch_id ASC";
         return getBatchAlertRows(con, sql, null);
-=======
- * Provides inventory alert queries and generates stock/expiry/damage notifications.
- */
-public class InventoryService {
-
-    public List<Map<String, Object>> getLowStockProducts(Connection con) throws SQLException {
-        return getProducts(con, "SELECT * FROM products WHERE stock <= min_stock ORDER BY stock ASC");
-    }
-
-    public List<Map<String, Object>> getExpiredProducts(Connection con) throws SQLException {
-        return getProducts(con, "SELECT * FROM products WHERE expiry_date < CURDATE() ORDER BY expiry_date ASC");
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     }
 
     public List<Map<String, Object>> getNearExpiryProducts(Connection con, int warningDays) throws SQLException {
         if (warningDays < 0) {
             throw new IllegalArgumentException("Warning days cannot be negative.");
         }
-<<<<<<< HEAD
         BatchDAO.refreshExpiredBatches(con);
         String sql = "SELECT p.product_id, p.product_name, p.min_stock, p.product_condition, "
                 + "b.batch_id, b.batch_number, b.remaining_quantity AS stock, b.expiry_date "
@@ -208,24 +189,10 @@ public class InventoryService {
              ResultSet rs = ps.executeQuery()) {
             return convertToList(rs);
         }
-=======
-        String sql = "SELECT * FROM products WHERE expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL ? DAY) ORDER BY expiry_date ASC";
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, warningDays);
-            try (ResultSet rs = ps.executeQuery()) {
-                return convertToList(rs);
-            }
-        }
-    }
-
-    public List<Map<String, Object>> getDamagedProducts(Connection con) throws SQLException {
-        return getProducts(con, "SELECT * FROM products WHERE UPPER(product_condition) = 'DAMAGED' ORDER BY product_id");
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     }
 
     public void generateNotifications(Connection con, int warningDays) throws SQLException {
         NotificationDAO notificationDAO = new NotificationDAO();
-<<<<<<< HEAD
         notificationDAO.resolveStaleLowStockNotifications(con);
 
         for (Map<String, Object> product : getLowStockProducts(con)) {
@@ -255,33 +222,6 @@ public class InventoryService {
                     (Integer) batchRow.get("product_id"),
                     "EXPIRY",
                     batchRow.get("product_name") + " (Batch " + batchRow.get("batch_number") + ") expires on " + batchRow.get("expiry_date") + "."
-=======
-
-        for (Map<String, Object> product : getLowStockProducts(con)) {
-            notificationDAO.createIfUnreadNotExists(
-                    con,
-                    (Integer) product.get("product_id"),
-                    "LOW_STOCK",
-                    product.get("product_name") + ": stock (" + product.get("stock") + ") is at or below minimum (" + product.get("min_stock") + ")."
-            );
-        }
-
-        for (Map<String, Object> product : getExpiredProducts(con)) {
-            notificationDAO.createIfUnreadNotExists(
-                    con,
-                    (Integer) product.get("product_id"),
-                    "EXPIRED",
-                    product.get("product_name") + " expired on " + product.get("expiry_date") + "."
-            );
-        }
-
-        for (Map<String, Object> product : getNearExpiryProducts(con, warningDays)) {
-            notificationDAO.createIfUnreadNotExists(
-                    con,
-                    (Integer) product.get("product_id"),
-                    "EXPIRY",
-                    product.get("product_name") + " expires on " + product.get("expiry_date") + "."
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             );
         }
 
@@ -290,16 +230,11 @@ public class InventoryService {
                     con,
                     (Integer) product.get("product_id"),
                     "DAMAGED",
-<<<<<<< HEAD
                     product.get("product_name") + " has damaged stock or condition."
-=======
-                    product.get("product_name") + " is marked as damaged."
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             );
         }
     }
 
-<<<<<<< HEAD
     private List<Map<String, Object>> getBatchAlertRows(Connection con, String sql, Integer daysParam) throws SQLException {
         List<Map<String, Object>> rows = new ArrayList<>();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -322,13 +257,6 @@ public class InventoryService {
             }
         }
         return rows;
-=======
-    private List<Map<String, Object>> getProducts(Connection con, String sql) throws SQLException {
-        try (PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            return convertToList(rs);
-        }
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
     }
 
     private List<Map<String, Object>> convertToList(ResultSet rs) throws SQLException {

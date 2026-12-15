@@ -15,7 +15,6 @@ public class StockMovementDAO {
 
     public void save(Connection con, StockMovement movement) throws SQLException {
         String sql = "INSERT INTO stock_history "
-<<<<<<< HEAD
                 + "(product_id, batch_id, transaction_type, quantity, previous_stock, updated_stock, purchase_id, sale_id, remarks) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -43,30 +42,6 @@ public class StockMovementDAO {
             }
 
             ps.setString(9, movement.getRemarks());
-=======
-                + "(product_id, transaction_type, quantity, previous_stock, updated_stock, purchase_id, sale_id, remarks) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, movement.getProductId());
-            ps.setString(2, movement.getTransactionType());
-            ps.setInt(3, movement.getQuantity());
-            ps.setInt(4, movement.getPreviousStock());
-            ps.setInt(5, movement.getUpdatedStock());
-
-            if (movement.getPurchaseId() == null) {
-                ps.setNull(6, Types.INTEGER);
-            } else {
-                ps.setInt(6, movement.getPurchaseId());
-            }
-
-            if (movement.getSaleId() == null) {
-                ps.setNull(7, Types.INTEGER);
-            } else {
-                ps.setInt(7, movement.getSaleId());
-            }
-
-            ps.setString(8, movement.getRemarks());
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
             ps.executeUpdate();
         }
     }
@@ -80,10 +55,7 @@ public class StockMovementDAO {
                 while (rs.next()) {
                     StockMovement movement = new StockMovement(
                             rs.getInt("product_id"),
-<<<<<<< HEAD
                             (Integer) rs.getObject("batch_id"),
-=======
->>>>>>> bc8ca1dc6e5ab7bfe85202d12c860816048dcffd
                             rs.getString("transaction_type"),
                             rs.getInt("quantity"),
                             rs.getInt("previous_stock"),
