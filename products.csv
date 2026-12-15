@@ -1,0 +1,31 @@
+product_id,product_name,category_id,category_name,price,cost_price,stock,min_stock,expiry_date,product_condition
+1,Maggi,1,Food,14.00,10.00,3,10,2027-05-10,Good
+2,Parle-G,1,Food,10.00,7.00,25,5,2027-06-15,Good
+3,Electronic Mouse,3,Stationery,4000.00,3000.00,3,1,2029-12-23,Good
+4,Notebook,3,Stationery,50.00,30.00,40,10,,Good
+5,Sunfeast Yippee Noodles,1,Food,15.00,11.00,32,10,2027-10-31,Good
+6,Knorr Tomato Soup,1,Food,55.00,45.00,6,8,2027-09-30,Good
+7,MTR Ready-to-Eat Pulao,1,Food,120.00,98.00,0,5,2027-08-31,Good
+8,Kissan Mixed Fruit Jam,1,Food,165.00,135.00,14,5,2027-11-15,Good
+9,Coca-Cola 750ml,2,Beverages,40.00,32.00,24,8,2027-06-30,Good
+10,Pepsi 750ml,2,Beverages,40.00,32.00,18,8,2027-06-30,Good
+11,Sprite 750ml,2,Beverages,40.00,32.00,28,8,2027-06-30,Good
+12,Frooti 600ml,2,Beverages,30.00,24.00,40,10,2027-05-31,Good
+13,Real Mango Juice 1L,2,Beverages,110.00,90.00,12,5,2027-05-31,Good
+14,Red Label Tea 500g,2,Beverages,260.00,220.00,15,5,2028-01-31,Good
+15,Nescafe Classic Coffee 90g,2,Beverages,310.00,260.00,4,6,2028-03-15,Good
+16,Classmate Ball Pen Pack,3,Stationery,60.00,42.00,50,15,,Good
+17,A4 Printing Paper Ream,3,Stationery,320.00,260.00,9,5,,Good
+18,Amul Taaza Milk 1L,4,Dairy,72.00,64.00,4,10,2026-12-22,Good
+19,Amul Butter 100g,4,Dairy,60.00,52.00,15,5,2027-03-31,Good
+20,Amul Cheese Slices,4,Dairy,145.00,125.00,8,5,2027-02-28,Good
+21,Lays Classic Salted,5,Snacks,20.00,16.00,45,10,2027-07-31,Good
+22,Kurkure Masala Munch,5,Snacks,20.00,16.00,30,10,2027-07-31,Good
+23,Haldiram Aloo Bhujia,5,Snacks,50.00,42.00,3,8,2027-09-30,Good
+24,Britannia Good Day,5,Snacks,30.00,24.00,35,10,2027-08-31,Good
+25,Dove Cream Beauty Bar,6,Personal Care,55.00,45.00,20,6,,Good
+26,Colgate Strong Teeth 200g,6,Personal Care,115.00,95.00,12,5,,Good
+27,Surf Excel Easy Wash 1kg,7,Household,135.00,112.00,18,6,,Good
+28,Harpic Power Plus 500ml,7,Household,105.00,88.00,9,5,,Good
+29,Aashirvaad Atta 5kg,8,Staples,260.00,232.00,18,6,,Good
+30,Tata Salt 1kg,8,Staples,28.00,22.00,50,15,,Good
